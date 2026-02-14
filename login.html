@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart City • Login</title>
+
+  <style>
+    :root{
+      --bg-1:#e2f0ff;
+      --bg-2:#c0dbff;
+      --card:#ffffff;
+      --accent-1:#ff7a7a;
+      --accent-2:#38c6ff;
+      --accent-3:#ffc857;
+      --accent-4:#f25757;
+      --text-main:#102a43;
+      --text-muted:#7b8794;
+      --success:#22c55e;
+      --danger:#ef4444;
+      --shadow-soft:0 18px 40px rgba(15,23,42,0.18);
+      --radius-lg:18px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      font-family:"Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--text-main);
+      background:
+        radial-gradient(900px 500px at 0% 0%, #e9fbff 0, transparent 70%),
+        radial-gradient(1000px 600px at 100% 0%, #e6f0ff 0, transparent 70%),
+        linear-gradient(135deg,var(--bg-1),var(--bg-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .login{
+      width:100%;
+      max-width:460px;
+      padding:28px 26px 26px;
+      border-radius:var(--radius-lg);
+      background:linear-gradient(180deg, #ffffff, #fbfdff);
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(15,23,42,0.06);
+    }
+
+    .head{
+      margin-bottom:14px;
+      text-align:center;
+      font-size:1.4rem;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:var(--text-main);
+    }
+
+    .login form{display:flex;flex-direction:column;gap:10px}
+
+    .login label{font-size:0.88rem;margin-bottom:4px;color:var(--text-muted)}
+
+    .field{display:flex;flex-direction:column}
+
+    .login input[type="text"],
+    .login input[type="number"],
+    .login input[type="email"],
+    .login input[type="password"]{
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.06);
+      background:linear-gradient(180deg, #ffffff, #f6f9ff);
+      color:var(--text-main);
+      font-size:0.95rem;
+      outline:none;
+      transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .login input::placeholder{color:var(--text-muted)}
+
+    .login input:focus{
+      border-color:var(--accent-2);
+      box-shadow:0 10px 28px rgba(56,198,255,0.12);
+      background:#ffffff;
+    }
+
+    .gender-group{display:flex;align-items:center;gap:14px;margin-top:6px;font-size:0.92rem;color:var(--text-muted)}
+
+    .gender-group label{display:flex;align-items:center;gap:6px;margin:0;cursor:pointer}
+
+    .para{margin:8px 0 4px;text-align:right;font-size:0.85rem}
+
+    .para a{color:var(--accent-2);text-decoration:none}
+    .para a:hover{text-decoration:underline}
+
+    .login input[type="submit"]{
+      margin-top:6px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:none;
+      background:linear-gradient(135deg,var(--accent-2),var(--accent-3));
+      color:white;
+      font-weight:700;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      cursor:pointer;
+      box-shadow:0 18px 38px rgba(56,198,255,0.18);
+      transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+
+    .login input[type="submit"]:hover{transform:translateY(-1px);filter:brightness(1.03)}
+    .login input[type="submit"]:active{transform:translateY(0);box-shadow:0 10px 24px rgba(56,198,255,0.12)}
+
+    .form-toggle{display:flex;gap:10px;margin-bottom:16px;border-bottom:2px solid rgba(15,23,42,0.08);padding-bottom:12px}
+
+    .toggle-btn{
+      flex:1;
+      padding:8px 12px;
+      border:none;
+      background:none;
+      color:var(--text-muted);
+      font-weight:600;
+      cursor:pointer;
+      border-bottom:3px solid transparent;
+      transition:all .2s ease;
+      font-size:0.95rem;
+    }
+
+    .toggle-btn.active{
+      color:var(--accent-2);
+      border-bottom-color:var(--accent-2);
+    }
+
+    .form-container{display:none}
+    .form-container.active{display:block}
+
+    @media (max-width:480px){.login{margin:0 14px;padding:22px 18px}.head{font-size:1.2rem}}
+  </style>
+</head>
+<body>
+  <div class="login">
+    <h1 class="head">Smart City</h1>
+    
+    <div class="form-toggle">
+      <button type="button" class="toggle-btn active" onclick="toggleForm('login')">Login</button>
+      <button type="button" class="toggle-btn" onclick="toggleForm('signup')">Sign Up</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="form-container active" onsubmit="loginHandler(event)">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="Enter email" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" required>
+      </div>
+      <p class="para"><a href="https://www.google.com">Forgot password?</a></p>
+      <input type="submit" value="Login">
+    </form>
+
+    <!-- Sign Up Form -->
+    <form id="signupForm" class="form-container" onsubmit="signupHandler(event)">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" placeholder="Enter your full name" required>
+      </div>
+      <div class="field">
+        <label for="signupEmail">Email</label>
+        <input id="signupEmail" type="email" placeholder="Enter email" required>
+      </div>
+      <div class="field">
+        <label for="signupPassword">Password</label>
+        <input id="signupPassword" type="password" placeholder="Enter password (min 6 characters)" required minlength="6">
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" placeholder="Confirm password" required minlength="6">
+      </div>
+      <input type="submit" value="Sign Up">
+    </form>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    function toggleForm(formType) {
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      const toggleBtns = document.querySelectorAll('.toggle-btn');
+
+      if (formType === 'login') {
+        loginForm.classList.add('active');
+        signupForm.classList.remove('active');
+        toggleBtns[0].classList.add('active');
+        toggleBtns[1].classList.remove('active');
+      } else {
+        signupForm.classList.add('active');
+        loginForm.classList.remove('active');
+        toggleBtns[1].classList.add('active');
+        toggleBtns[0].classList.remove('active');
+      }
+    }
+
+    function loginHandler(event) {
+      event.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      loginWithValues(email, password);
+    }
+
+    function signupHandler(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('fullName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match');
+        return;
+      }
+
+      registerWithValues(fullName, email, password);
+    }
+  </script>
+</body>
+</html>

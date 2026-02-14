@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Control – Dashboard</title>
+
+  <style>
+    :root{
+      --bg-1:#e2f0ff;
+      --bg-2:#c0dbff;
+      --card:#ffffff;
+      --accent-1:#ff7a7a;
+      --accent-2:#38c6ff;
+      --accent-3:#ffc857;
+      --accent-4:#f25757;
+      --text-main:#102a43;
+      --text-muted:#7b8794;
+      --success:#22c55e;
+      --danger:#ef4444;
+      --shadow-soft:0 18px 40px rgba(15,23,42,0.18);
+      --radius-lg:22px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      font-family:"Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color:var(--text-main);
+      background:
+        radial-gradient(900px 500px at 0% 0%, #e9fbff 0, transparent 70%),
+        radial-gradient(1000px 600px at 100% 0%, #e6f0ff 0, transparent 70%),
+        linear-gradient(135deg,var(--bg-1),var(--bg-2));
+      background-attachment:fixed;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px);
+      background-size:42px 42px;
+      opacity:0.22;
+      mix-blend-mode:soft-light;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .page{
+      max-width:1180px;
+      margin:32px auto 28px;
+      padding:0 18px 10px;
+    }
+
+    .header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .brand-main{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .brand-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .brand-logo{
+      width:32px;
+      height:32px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#38bdf8,#4ade80);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      box-shadow:0 10px 28px rgba(34,197,94,0.55);
+      font-size:18px;
+    }
+
+    .brand-title{
+      font-weight:700;
+      letter-spacing:0.08em;
+      font-size:0.78rem;
+      text-transform:uppercase;
+      color:#0b1727;
+    }
+
+    .brand-sub{
+      font-size:0.8rem;
+      letter-spacing:0.18em;
+      text-transform:uppercase;
+      color:var(--text-muted);
+    }
+
+    .live-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:0.85rem;
+      color:var(--text-muted);
+    }
+
+    .live-pill span{
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+    }
+
+    .dot-live{
+      width:9px;
+      height:9px;
+      border-radius:999px;
+      background:#22c55e;
+      box-shadow:0 0 0 5px rgba(34,197,94,0.28);
+      animation:pulse-dot 2.6s ease-out infinite;
+    }
+
+    @keyframes pulse-dot{
+      0%{box-shadow:0 0 0 0 rgba(34,197,94,0.45)}
+      70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
+      100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+    }
+
+    .header-actions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .pill-btn{
+      border-radius:999px;
+      padding:7px 14px;
+      border:1px solid rgba(15,23,42,0.08);
+      background:rgba(255,255,255,0.9);
+      color:var(--text-main);
+      cursor:pointer;
+      font-size:0.8rem;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      box-shadow:0 8px 18px rgba(15,23,42,0.16);
+      transition:background .16s ease, transform .12s ease,
+                 box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .pill-btn:hover{
+      background:white;
+      border-color:rgba(56,189,248,0.65);
+      transform:translateY(-1px);
+      box-shadow:0 14px 30px rgba(15,23,42,0.22);
+    }
+
+    .pill-btn:active{
+      transform:translateY(0);
+      box-shadow:0 6px 16px rgba(15,23,42,0.18);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius-lg);
+      padding:16px 18px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(15,23,42,0.06);
+      position:relative;
+      overflow:hidden;
+      transition:
+        transform .18s ease-out,
+        box-shadow .18s ease-out,
+        border-color .18s ease-out,
+        background .18s ease-out;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at 0 0, rgba(56,189,248,0.16), transparent 65%);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .28s ease-out;
+    }
+
+    .card:hover{
+      transform:translateY(-6px) scale(1.01);
+      box-shadow:0 24px 54px rgba(15,23,42,0.25);
+      border-color:rgba(56,189,248,0.5);
+      background:linear-gradient(145deg, #ffffff, #f3f7ff);
+    }
+
+    .card:hover::before{
+      opacity:1;
+    }
+
+    .kpi-card{
+      grid-column:span 4;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:120px;
+    }
+
+    .kpi-label{
+      font-size:0.78rem;
+      letter-spacing:0.14em;
+      text-transform:uppercase;
+      color:var(--text-muted);
+      margin-bottom:6px;
+    }
+
+    .kpi-value{
+      font-size:2.4rem;
+      font-weight:700;
+      margin-bottom:4px;
+    }
+
+    .kpi-sub{
+      font-size:0.85rem;
+      color:var(--text-muted);
+    }
+
+    .kpi-status{
+      margin-top:8px;
+      font-size:0.82rem;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      color:var(--text-muted);
+    }
+
+    .badge-dot{
+      width:9px;
+      height:9px;
+      border-radius:999px;
+    }
+
+    .badge-dot.success{background:var(--success);}
+    .badge-dot.danger{background:var(--danger);}
+
+    .kpi-card.alerts{
+      grid-column:span 12;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .kpi-card.alerts .kpi-main{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+
+    .kpi-card.alerts .kpi-meta{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:6px;
+      font-size:0.85rem;
+    }
+
+    .info-card{
+      grid-column:span 6;
+      font-size:0.88rem;
+      color:var(--text-muted);
+    }
+
+    .info-title{
+      font-size:0.82rem;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:var(--text-main);
+      margin-bottom:8px;
+    }
+
+    .info-list{
+      list-style:none;
+      padding-left:0;
+    }
+
+    .info-list li{
+      margin-bottom:4px;
+    }
+
+    .small-card{
+      grid-column:span 4;
+      font-size:0.86rem;
+    }
+
+    .small-card-title{
+      font-size:0.82rem;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      color:var(--text-main);
+      margin-bottom:10px;
+    }
+
+    .spark{
+      width:100%;
+      height:70px;
+    }
+
+    .card-footer{
+      text-align:center;
+      margin-top:18px;
+      font-size:0.8rem;
+      color:var(--text-muted);
+    }
+
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .kpi-card{grid-column:span 6}
+      .kpi-card.alerts{grid-column:span 6}
+      .info-card{grid-column:span 6}
+      .small-card{grid-column:span 6}
+      .header{flex-direction:column;align-items:flex-start;gap:10px}
+      .header-actions{align-self:flex-end}
+    }
+
+    @media (max-width:640px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .kpi-card,
+      .kpi-card.alerts,
+      .info-card,
+      .small-card{grid-column:span 2}
+      .header-actions{align-self:flex-start}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand-main">
+        <div class="brand-row">
+          <div class="brand-logo">🏙️</div>
+          <div>
+                <div class="brand-title">SMART CITY CONTROL</div>
+                <div class="brand-sub">REAL-TIME OPERATIONS</div>
+                <div id="userHeading" style="font-weight:700;margin-top:6px;color:var(--accent-2);">(Guest) city control</div>
+          </div>
+        </div>
+        <div class="live-pill">
+          <span><span class="dot-live"></span> Live</span> • Updated just now
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="pill-btn" id="syncBtn">⟳ Sync KPIs</button>
+        <button class="pill-btn" id="themeBtn">☀ Light / Dark</button>
+        <button class="pill-btn" id="logoutBtn">⎋ Log Out</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- KPI row -->
+      <section class="card kpi-card" id="card-traffic">
+        <div>
+          <div class="kpi-label">Traffic Density</div>
+          <div class="kpi-value" id="trafficValue">82%</div>
+          <div class="kpi-sub">City-wide average congestion</div>
+        </div>
+        <div class="kpi-status">
+          <span class="badge-dot danger"></span>
+          <span id="trafficStatus">Heavy</span>
+        </div>
+      </section>
+
+      <section class="card kpi-card">
+        <div>
+          <div class="kpi-label">Air Quality Index</div>
+          <div class="kpi-value" id="aqiValue">99</div>
+          <div class="kpi-sub">Moderate — PM2.5 trending up</div>
+        </div>
+        <div class="kpi-status">
+          <span class="badge-dot success"></span>
+          <span id="aqiStatus">Good</span>
+        </div>
+      </section>
+
+      <section class="card kpi-card">
+        <div>
+          <div class="kpi-label">Weather</div>
+          <div class="kpi-value" id="tempValue">35.2</div>
+          <div class="kpi-sub">Humidity 62% • Wind 10 km/h</div>
+        </div>
+        <div class="kpi-status">
+          <span class="badge-dot success"></span>
+          <span>Clear</span>
+        </div>
+      </section>
+
+      <!-- Active alerts full-width card -->
+      <section class="card kpi-card alerts">
+        <div class="kpi-main">
+          <div class="kpi-label">Active Alerts</div>
+          <div class="kpi-value" id="alertsValue">0</div>
+          <div class="kpi-sub">Road & power incidents</div>
+        </div>
+        <div class="kpi-meta">
+          <div class="kpi-status">
+            <span class="badge-dot danger"></span>
+            <span>Action Needed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle row info cards -->
+      <section class="card info-card">
+        <div class="info-title">Traffic Control</div>
+        <ul class="info-list">
+          <li>Adaptive signal timing</li>
+          <li>Incident & accident detection</li>
+          <li>Dynamic congestion pricing zones</li>
+        </ul>
+      </section>
+
+      <section class="card info-card">
+        <div class="info-title">City Sensors</div>
+        <ul class="info-list">
+          <li>1,240 air quality sensors</li>
+          <li>860 noise sensors</li>
+          <li>320 micro weather stations</li>
+        </ul>
+      </section>
+
+      <!-- Bottom row -->
+      <section class="card small-card">
+        <div class="small-card-title">Traffic Flow (last hour)</div>
+        <canvas id="sparkTraffic" class="spark"></canvas>
+      </section>
+
+      <section class="card small-card">
+        <div class="small-card-title">Pollution Levels (PM2.5)</div>
+        <canvas id="sparkAqi" class="spark"></canvas>
+      </section>
+
+      <section class="card small-card">
+        <div class="small-card-title">Public Transport Status</div>
+        <ul class="info-list">
+          <li>Bus punctuality 92%</li>
+          <li>Metro delays 1</li>
+          <li>EV charging stations free 124</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      © 2026 Smart City Control. All rights reserved.
+    </footer>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // helpers for animated KPI numbers
+    function lerp(a, b, t){ return a + (b - a) * t; }
+
+    function animateNumber(el, to, suffix = "", duration = 800){
+      const from = parseFloat(el.innerText) || 0;
+      const start = performance.now();
+
+      function step(now){
+        const t = Math.min(1, (now - start) / duration);
+        const v = lerp(from, to, t);
+        el.innerText = suffix === "%"
+          ? Math.round(v) + suffix
+          : v.toFixed(1).replace(/\.0$/, "");
+        if(t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    const trafficEl = document.getElementById("trafficValue");
+    const aqiEl = document.getElementById("aqiValue");
+    const tempEl = document.getElementById("tempValue");
+    const alertsEl = document.getElementById("alertsValue");
+    const trafficStatus = document.getElementById("trafficStatus");
+    const aqiStatus = document.getElementById("aqiStatus");
+
+    function randomKPIs(){
+      const traffic = 50 + Math.random() * 50;
+      const aqi = 40 + Math.random() * 140;
+      const temp = 18 + Math.random() * 20;
+      const alerts = Math.random() < 0.2 ? Math.floor(1 + Math.random() * 3) : 0;
+
+      animateNumber(trafficEl, traffic, "%");
+      animateNumber(aqiEl, aqi, "");
+      animateNumber(tempEl, temp, "");
+      animateNumber(alertsEl, alerts, "");
+
+      trafficStatus.textContent = traffic > 75 ? "Heavy" : traffic > 60 ? "Busy" : "Smooth";
+      aqiStatus.textContent = aqi > 150 ? "Unhealthy" : aqi > 100 ? "Moderate" : "Good";
+    }
+
+    // Tiny sparkline charts
+    function randomSeries(len, base, variance){
+      const out = [];
+      let v = base;
+      for(let i = 0; i < len; i++){
+        v = Math.max(0, v + (Math.random() - 0.5) * variance);
+        out.push(v);
+      }
+      return out;
+    }
+
+    function drawSpark(canvas, values, color){
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth * dpr;
+      const h = canvas.clientHeight * dpr;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0,0,w,h);
+      ctx.lineWidth = 2 * dpr;
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+
+      const maxV = Math.max(...values) || 1;
+      values.forEach((v,i) => {
+        const x = i/(values.length-1) * w;
+        const y = h - (v/maxV) * (h*0.75) - h*0.1;
+        if(i === 0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+    }
+
+    const sparkTraffic = document.getElementById("sparkTraffic");
+    const sparkAqi = document.getElementById("sparkAqi");
+
+    function refreshSparks(){
+      drawSpark(sparkTraffic, randomSeries(36, 70, 10), "#38bdf8");
+      drawSpark(sparkAqi, randomSeries(36, 80, 18), "#6366f1");
+    }
+
+    // Sync button
+    document.getElementById("syncBtn").addEventListener("click", ()=>{
+      randomKPIs();
+      refreshSparks();
+    });
+
+    // Logout button: confirm then call logout()
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        const ok = confirm('Sure to log out?');
+        if (ok) {
+          if (typeof logout === 'function') {
+            logout();
+          } else {
+            // Fallback: clear token and redirect
+            localStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+          }
+        }
+      });
+    }
+
+    // Simple theme toggle stub (you can expand to full dark theme later)
+    document.getElementById("themeBtn").addEventListener("click", ()=>{
+      document.body.classList.toggle("invert");
+      document.body.style.filter = document.body.classList.contains("invert") ? "invert(1) hue-rotate(180deg)" : "";
+    });
+
+    // initial state
+    randomKPIs();
+    refreshSparks();
+    setInterval(randomKPIs, 4000);
+
+    // populate user heading with name from localStorage or profile
+    async function setUserHeading(){
+      const el = document.getElementById('userHeading');
+      if(!el) return;
+      let name = null;
+      try{ name = localStorage.getItem('userFullName'); }catch(e){}
+      if(!name && typeof getProfile === 'function'){
+        const profile = await getProfile();
+        if(profile && profile.fullName) name = profile.fullName;
+      }
+      if(name) el.textContent = `${name} city control`;
+      else el.textContent = '(Guest) city control';
+    }
+    setUserHeading();
+  </script>
+</body>
+</html>

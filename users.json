@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "email": "demo@example.com",
+    "fullName": "Demo User",
+    "password": "$2a$10$yCeLX6EULesssd2MbimZguV1uEvMeT4Pa2QA8cZeEAW.g3P6BFPyS",
+    "createdAt": "2024-02-11T00:00:00.000Z"
+  },
+  {
+    "id": 1770828053210,
+    "email": "nehalgudage54@gmail.com",
+    "fullName": "Nehal Gudage",
+    "password": "$2a$10$YKa/A8jN64MzHEpbOqvloe7XSHXYYwr0w69LeVfyslJpI0IGMGkye",
+    "createdAt": "2026-02-11T16:40:53.210Z"
+  },
+  {
+    "id": 1770842483782,
+    "email": "hivijukumar@gmail.com",
+    "fullName": "Vijayrao",
+    "password": "$2a$10$oOeUGiJ/MeAvywCfiyQBY.8djhPcyH61MH1VgpTNdT52mvOetUrS2",
+    "createdAt": "2026-02-11T20:41:23.782Z"
+  }
+]
